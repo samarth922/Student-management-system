@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+
+    <!-- Mobile friendly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .student {
+            background: #fff;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 8px;
+            width: 90%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        a {
+            color: red;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🎓 Student Management System</h2>
+
+<div class="container">
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Enter Name" required>
+        <input type="number" name="age" placeholder="Enter Age" required>
+        <input type="text" name="course" placeholder="Enter Course" required>
+        <button type="submit">Add Student</button>
+    </form>
+</div>
+
+<h2>📋 Students List</h2>
+
+{% for s in students %}
+<div class="student">
+    <b>{{ s[1] }}</b><br>
+    Age: {{ s[2] }}<br>
+    Course: {{ s[3] }}<br>
+    <a href="/delete/{{ s[0] }}">Delete</a>
+</div>
+{% endfor %}
+
+</body>
+</html>
